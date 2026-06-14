@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiches de révision — Philosophie bac techno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Archivo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2230;
+    --paper:#f3f1ea;
+    --card:#fffdf7;
+    --line:#e2ddcf;
+    --muted:#6b6f7a;
+    /* section accents */
+    --def:#2563a8;      /* définition - bleu */
+    --def-bg:#e7f0f9;
+    --dist:#9a4b1f;     /* distinctions - terracotta brûlé */
+    --dist-bg:#f7ece2;
+    --aut:#5b3a8a;      /* auteurs - violet */
+    --aut-bg:#efe9f7;
+    --ex:#1f7a55;       /* exemples - vert */
+    --ex-bg:#e4f2ea;
+    --hot:#c0392b;      /* la technique - rouge accent */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Newsreader',Georgia,serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px}
+
+  /* HERO */
+  header{padding:46px 18px 26px;border-bottom:2px solid var(--ink)}
+  header .wrap{padding:0}
+  .eyebrow{font-family:'Archivo',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--hot)}
+  h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:2.5rem;line-height:1.02;letter-spacing:-.02em;margin:.2em 0 .35em}
+  .sub{font-size:1.08rem;color:var(--muted);max-width:54ch}
+  .meta{font-family:'Archivo',sans-serif;font-size:.82rem;color:var(--ink);margin-top:14px;display:flex;gap:7px;flex-wrap:wrap}
+  .meta b{background:var(--ink);color:var(--paper);padding:3px 9px;border-radius:3px;font-weight:600}
+
+  /* NAV CHIPS */
+  nav{position:sticky;top:0;z-index:20;background:rgba(243,241,234,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:11px 0}
+  nav .wrap{display:flex;gap:7px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  nav a{flex:0 0 auto;font-family:'Archivo',sans-serif;font-weight:600;font-size:.8rem;text-decoration:none;color:var(--ink);border:1.5px solid var(--ink);border-radius:20px;padding:5px 13px;white-space:nowrap;transition:.15s}
+  nav a:hover{background:var(--ink);color:var(--paper)}
+  nav a.hot{border-color:var(--hot);color:var(--hot)}
+  nav a.hot:hover{background:var(--hot);color:#fff}
+
+  /* CARD */
+  .fiche{background:var(--card);border:1.5px solid var(--line);border-radius:10px;margin:26px 0;padding:26px 26px 28px;scroll-margin-top:64px;box-shadow:0 2px 0 var(--line)}
+  .fiche.spotlight{border:2px solid var(--hot);box-shadow:0 2px 0 #e7c3bd}
+  .fiche-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1.5px solid var(--line);padding-bottom:14px;margin-bottom:18px}
+  .num{font-family:'Archivo',sans-serif;font-weight:800;font-size:1rem;color:var(--muted)}
+  .fiche h2{font-family:'Archivo',sans-serif;font-weight:800;font-size:1.85rem;letter-spacing:-.01em}
+  .tag-hot{font-family:'Archivo',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--hot);padding:4px 9px;border-radius:4px;align-self:center}
+
+  .block{margin-bottom:16px}
+  .block:last-child{margin-bottom:0}
+  .label{font-family:'Archivo',sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;display:inline-block;padding:3px 9px;border-radius:4px;margin-bottom:7px}
+  .l-def{color:var(--def);background:var(--def-bg)}
+  .l-dist{color:var(--dist);background:var(--dist-bg)}
+  .l-aut{color:var(--aut);background:var(--aut-bg)}
+  .l-ex{color:var(--ex);background:var(--ex-bg)}
+  .block p{font-size:1.04rem}
+  .block ul{list-style:none;font-size:1.02rem}
+  .block ul li{padding-left:18px;position:relative;margin-bottom:5px}
+  .block ul li::before{content:"—";position:absolute;left:0;color:var(--muted)}
+  .auteur{margin-bottom:9px;font-size:1.02rem}
+  .auteur b{font-family:'Archivo',sans-serif;font-weight:700;font-size:.98rem}
+  .vs{font-style:italic;color:var(--dist)}
+  .key{background:#fdf3c4;padding:0 3px;border-radius:2px}
+
+  footer{text-align:center;font-family:'Archivo',sans-serif;font-size:.82rem;color:var(--muted);padding:30px 18px 0}
+  footer b{color:var(--hot)}
+
+  @media (max-width:560px){
+    h1{font-size:2rem}
+    .fiche{padding:20px 17px 22px}
+    .fiche h2{font-size:1.5rem}
+  }
+  @media print{
+    nav{display:none}
+    body{background:#fff}
+    .fiche{break-inside:avoid;box-shadow:none;border-color:#ccc}
+    header{border-color:#000}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Épreuve · lundi 15 juin · 8h–12h</div>
+    <h1>Les 7 notions<br>du bac techno</h1>
+    <p class="sub">Programme de la voie technologique. Pour chaque notion : la définition, les distinctions clés, les auteurs à citer, et des exemples concrets — ceux marqués <span class="key">surlignés</span> sont taillés pour un profil STI2D.</p>
+    <div class="meta">
+      <b>L'art</b><b>La justice</b><b>La liberté</b><b>La nature</b><b>La religion</b><b>La technique</b><b>La vérité</b>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <div class="wrap">
+    <a href="#art">L'art</a>
+    <a href="#justice">La justice</a>
+    <a href="#liberte">La liberté</a>
+    <a href="#nature">La nature</a>
+    <a href="#religion">La religion</a>
+    <a href="#technique" class="hot">La technique ⚡</a>
+    <a href="#verite">La vérité</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ART -->
+  <section class="fiche" id="art">
+    <div class="fiche-head"><span class="num">01</span><h2>L'art</h2></div>
+    <div class="block">
+      <span class="label l-def">Définition</span>
+      <p>Activité humaine de production d'œuvres dont la finalité est <b>esthétique</b> (le beau, l'expression) et non utilitaire. Du grec <i>tekhnê</i> qui désignait à l'origine tout savoir-faire — d'où le lien étroit avec la technique, dont l'art s'est ensuite distingué.</p>
+    </div>
+    <div class="block">
+      <span class="label l-dist">Distinctions clés</span>
+      <ul>
+        <li>l'art <span class="vs">/</span> la technique : l'œuvre est unique et sans fonction utile ; l'objet technique est reproductible et sert à quelque chose</li>
+        <li>le beau <span class="vs">/</span> l'agréable : le beau prétend à l'universel ; l'agréable reste un goût personnel</li>
+        <li>le génie <span class="vs">/</span> la règle : selon Kant, le génie « donne ses règles à l'art »</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="label l-aut">Auteurs</span>
+      <div class="auteur"><b>Platon</b> — l'art est une <i>imitation</i> (mimésis), une copie du monde sensible, lui-même copie des Idées : l'art éloigne donc de la vérité (<i>République</i>, X).</div>
+      <div class="auteur"><b>Kant</b> — le beau procure un « plaisir désintéressé » : on le juge sans concept et sans intérêt, d'où sa prétention à l'universalité (<i>Critique de la faculté de juger</i>).</div>
+      <div class="auteur"><b>Hegel</b> — l'art est la manifestation sensible de l'Idée ; il exprime l'esprit d'une époque.</div>
+    </div>
+    <div class="block">
+      <span class="label l-ex">Exemples</span>
+      <ul>
+        <li>la <i>Fontaine</i> de Duchamp (un urinoir signé) : qu'est-ce qui fait qu'un objet devient art ?</li>
+        <li>le street art (Banksy) : l'art dans la rue interroge la frontière œuvre / dégradation</li>
+        <li class="key">une œuvre générée par IA est-elle de l'art ? Qui en est l'auteur ?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- JUSTICE -->
+  <section class="fiche" id="justice">
+    <div class="fiche-head"><span class="num">02</span><h2>La justice</h2></div>
+    <div class="block">
+      <span class="label l-def">Définition</span>
+      <p>Double sens. <b>Morale</b> : la vertu qui consiste à rendre à chacun son dû. <b>Institutionnelle</b> : l'ensemble du droit et de l'appareil judiciaire qui tranchent les conflits. Le problème central : ce qui est légal est-il toujours juste ?</p>
+    </div>
+    <div class="block">
+      <span class="label l-dist">Distinctions clés</span>
+      <ul>
+        <li>la justice <span class="vs">/</span> la légalité : une loi peut être légale et injuste (lois ségrégationnistes)</li>
+        <li>droit naturel <span class="vs">/</span> droit positif : principes universels <i>vs</i> lois effectivement en vigueur</li>
+        <li>égalité <span class="vs">/</span> équité : traiter pareil <i>vs</i> traiter selon les besoins/mérites</li>
+        <li>justice commutative <span class="vs">/</span> distributive (Aristote) : équilibre des échanges <i>vs</i> répartition des biens</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="label l-aut">Auteurs</span>
+      <div class="auteur"><b>Aristote</b> — distingue justice distributive et commutative, et pose l'<i>équité</i> comme correction de la loi quand sa généralité produit une injustice (<i>Éthique à Nicomaque</i>).</div>
+      <div class="auteur"><b>Rousseau</b> — la justice légitime repose sur le contrat social et la <i>volonté générale</i>, non sur la force.</div>
+      <div class="auteur"><b>Rawls</b> — « justice comme équité » : derrière un <i>voile d'ignorance</i> (sans savoir sa future place), on choisit des règles justes pour tous (<i>Théorie de la justice</i>).</div>
+    </div>
+    <div class="block">
+      <span class="label l-ex">Exemples</span>
+      <ul>
+        <li>la désobéissance civile (Rosa Parks, Gandhi) : enfreindre une loi injuste au nom de la justice</li>
+        <li>la discrimination positive : rétablir l'égalité par l'inégalité de traitement</li>
+        <li class="key">l'algorithme qui trie les candidatures (Parcoursup, recrutement) : une décision automatisée peut-elle être juste ?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LIBERTÉ -->
+  <section class="fiche" id="liberte">
+    <div class="fiche-head"><span class="num">03</span><h2>La liberté</h2></div>
+    <div class="block">
+      <span class="label l-def">Définition</span>
+      <p>Pouvoir de se déterminer soi-même. Au sens négatif : <b>absence de contrainte</b>. Au sens positif : <b>autonomie</b>, capacité à se donner sa propre loi et à se maîtriser. À ne pas confondre avec faire tout ce qui passe par la tête.</p>
+    </div>
+    <div class="block">
+      <span class="label l-dist">Distinctions clés</span>
+      <ul>
+        <li>la liberté <span class="vs">/</span> la licence : autonomie raisonnée <i>vs</i> faire n'importe quoi</li>
+        <li>libre <span class="vs">/</span> déterminé : le <i>déterminisme</i> affirme que tout a une cause</li>
+        <li>liberté d'indifférence <span class="vs">/</span> liberté éclairée (Descartes)</li>
+        <li>autonomie <span class="vs">/</span> hétéronomie (Kant) : se donner sa loi <i>vs</i> obéir à une loi extérieure</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="label l-aut">Auteurs</span>
+      <div class="auteur"><b>Descartes</b> — le libre arbitre est la marque de Dieu en l'homme ; la vraie liberté n'est pas l'indifférence mais le choix éclairé par la raison.</div>
+      <div class="auteur"><b>Spinoza</b> — le libre arbitre est une <i>illusion</i> : l'homme se croit libre parce qu'il ignore les causes qui le déterminent. Être libre, c'est connaître cette nécessité.</div>
+      <div class="auteur"><b>Sartre</b> — « l'homme est condamné à être libre » : nous sommes responsables de tout ce que nous sommes ; fuir cette liberté, c'est la <i>mauvaise foi</i>.</div>
+    </div>
+    <div class="block">
+      <span class="label l-ex">Exemples</span>
+      <ul>
+        <li>l'addiction : suis-je libre quand je suis dépendant à mon téléphone ?</li>
+        <li>le garçon de café de Sartre qui « joue » à être serveur : la mauvaise foi</li>
+        <li class="key">les algorithmes de recommandation (réseaux, pub ciblée) : choisis-je vraiment, ou suis-je orienté à mon insu ? (lien fort avec Spinoza)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NATURE -->
+  <section class="fiche" id="nature">
+    <div class="fiche-head"><span class="num">04</span><h2>La nature</h2></div>
+    <div class="block">
+      <span class="label l-def">Définition</span>
+      <p>Trois sens à distinguer. <b>1)</b> l'ensemble de ce qui existe (l'univers, ses lois). <b>2)</b> ce qui n'est pas produit par l'homme, par opposition à l'artifice et à la culture. <b>3)</b> l'essence d'une chose, sa « nature » propre.</p>
+    </div>
+    <div class="block">
+      <span class="label l-dist">Distinctions clés</span>
+      <ul>
+        <li>la nature <span class="vs">/</span> la culture : le donné <i>vs</i> le construit par l'homme</li>
+        <li>la nature <span class="vs">/</span> l'artifice (la technique transforme la nature)</li>
+        <li>l'inné <span class="vs">/</span> l'acquis</li>
+        <li>état de nature <span class="vs">/</span> état civil (avant <i>vs</i> après la société)</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="label l-aut">Auteurs</span>
+      <div class="auteur"><b>Aristote</b> — la nature agit selon une <i>finalité</i> interne : « la nature ne fait rien en vain ». Tout être tend vers sa fin propre.</div>
+      <div class="auteur"><b>Rousseau</b> — à l'« état de nature », l'homme est bon et libre ; c'est la société qui le corrompt et crée les inégalités (<i>Discours sur l'inégalité</i>).</div>
+      <div class="auteur"><b>Hans Jonas</b> — face à la puissance technique moderne, un <i>principe responsabilité</i> nous oblige à préserver la nature pour les générations futures.</div>
+    </div>
+    <div class="block">
+      <span class="label l-ex">Exemples</span>
+      <ul>
+        <li>le réchauffement climatique : la nature menacée par l'action humaine</li>
+        <li>le débat inné / acquis : nos comportements sont-ils « naturels » ou appris ?</li>
+        <li class="key">OGM, CRISPR : où passe la frontière entre nature et artifice quand on modifie le vivant ?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- RELIGION -->
+  <section class="fiche" id="religion">
+    <div class="fiche-head"><span class="num">05</span><h2>La religion</h2></div>
+    <div class="block">
+      <span class="label l-def">Définition</span>
+      <p>Système de croyances et de pratiques relatif au <b>sacré</b>, qui relie les hommes à une transcendance et entre eux. Étymologie discutée : <i>religare</i> (relier) ou <i>relegere</i> (recueillir avec soin). Enjeu philo central : le rapport entre la <b>foi</b> et la <b>raison</b>.</p>
+    </div>
+    <div class="block">
+      <span class="label l-dist">Distinctions clés</span>
+      <ul>
+        <li>la foi <span class="vs">/</span> le savoir : croire sans preuve <i>vs</i> démontrer</li>
+        <li>la foi <span class="vs">/</span> la raison : adhésion du cœur <i>vs</i> exigence de preuve</li>
+        <li>le sacré <span class="vs">/</span> le profane</li>
+        <li>la religion <span class="vs">/</span> la superstition</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="label l-aut">Auteurs</span>
+      <div class="auteur"><b>Pascal</b> — la raison a ses limites ; « le cœur a ses raisons que la raison ne connaît point ». Le <i>pari</i> : parier sur Dieu est rationnellement avantageux.</div>
+      <div class="auteur"><b>Kant</b> — la raison ne peut ni prouver ni réfuter Dieu ; il faut « limiter le savoir pour faire une place à la foi » (foi morale).</div>
+      <div class="auteur"><b>Marx</b> — la religion est « l'opium du peuple » : une consolation illusoire qui détourne de l'action et reflète l'aliénation sociale.</div>
+    </div>
+    <div class="block">
+      <span class="label l-ex">Exemples</span>
+      <ul>
+        <li>la laïcité : comment l'État se situe-t-il face aux religions ?</li>
+        <li>le débat créationnisme / théorie de l'évolution : science et religion s'opposent-elles ?</li>
+        <li>les rites (fêtes, prières communes) et leur rôle de lien social (Durkheim)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TECHNIQUE -->
+  <section class="fiche spotlight" id="technique">
+    <div class="fiche-head"><span class="num">06</span><h2>La technique</h2><span class="tag-hot">Ton terrain fort ⚡</span></div>
+    <div class="block">
+      <span class="label l-def">Définition</span>
+      <p>Ensemble des <b>procédés et savoir-faire</b> par lesquels l'homme transforme la nature et fabrique des objets utiles. Du grec <i>tekhnê</i>. La technique vise l'<b>efficacité</b> (ce qui marche), là où la science vise le <b>vrai</b>. La technologie, elle, est le <i>discours</i>, l'étude sur la technique.</p>
+    </div>
+    <div class="block">
+      <span class="label l-dist">Distinctions clés</span>
+      <ul>
+        <li>la technique <span class="vs">/</span> la science : l'efficace / l'utile <i>vs</i> le vrai (mais elles se nourrissent l'une l'autre)</li>
+        <li>la technique <span class="vs">/</span> l'art : produire de l'utile reproductible <i>vs</i> créer du beau unique</li>
+        <li>l'outil <span class="vs">/</span> la machine : prolonge la main <i>vs</i> fonctionne quasi seule</li>
+        <li>le moyen <span class="vs">/</span> la fin : la technique est un moyen — mais peut-elle devenir une fin en soi ?</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="label l-aut">Auteurs</span>
+      <div class="auteur"><b>Platon (mythe de Prométhée, <i>Protagoras</i>)</b> — l'homme est né nu et démuni, sans instinct ni protection naturelle : la technique <i>compense</i> ce manque. Elle est le propre de l'homme.</div>
+      <div class="auteur"><b>Descartes</b> — le projet de la science moderne est de nous rendre « comme maîtres et possesseurs de la nature » au service de l'utilité et de la santé (<i>Discours de la méthode</i>). <span class="key">→ c'est ton texte d'entraînement n°1.</span></div>
+      <div class="auteur"><b>Bergson</b> — l'homme est <i>Homo faber</i> avant d'être <i>Homo sapiens</i> : l'intelligence est d'abord la faculté de fabriquer des outils (<i>L'Évolution créatrice</i>).</div>
+      <div class="auteur"><b>Heidegger</b> — la technique moderne « arraisonne » la nature : elle la réduit à un simple <i>fonds</i> de ressources disponibles et exploitables (<i>La Question de la technique</i>).</div>
+    </div>
+    <div class="block">
+      <span class="label l-ex">Exemples</span>
+      <ul>
+        <li class="key">l'intelligence artificielle et l'automatisation : la machine remplace-t-elle l'homme, ou le libère-t-elle ?</li>
+        <li class="key">le nucléaire / les biotechnologies : une puissance technique qui dépasse notre capacité à en maîtriser les conséquences (Hans Jonas)</li>
+        <li class="key">le smartphone : une technique qui ne sert plus seulement de moyen mais reconfigure nos vies, notre attention, nos relations</li>
+        <li>« l'apprenti sorcier » : la technique qui échappe à celui qui l'a créée</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- VÉRITÉ -->
+  <section class="fiche" id="verite">
+    <div class="fiche-head"><span class="num">07</span><h2>La vérité</h2></div>
+    <div class="block">
+      <span class="label l-def">Définition</span>
+      <p>Caractère de ce qui est vrai : <b>conformité</b> de la pensée avec son objet (« adéquation »), ou <b>cohérence</b> interne d'un discours. La vérité s'oppose à l'erreur (on se trompe sans le vouloir), au mensonge (on trompe volontairement) et à l'illusion.</p>
+    </div>
+    <div class="block">
+      <span class="label l-dist">Distinctions clés</span>
+      <ul>
+        <li>la vérité <span class="vs">/</span> la réalité : la vérité est une propriété du discours, la réalité est ce qui existe</li>
+        <li>le vrai <span class="vs">/</span> le vraisemblable : ce qui est démontré <i>vs</i> ce qui semble probable</li>
+        <li>la vérité <span class="vs">/</span> la certitude : objective <i>vs</i> état subjectif (on peut être certain et se tromper)</li>
+        <li>vérités de raison <span class="vs">/</span> vérités de fait (Leibniz)</li>
+      </ul>
+    </div>
+    <div class="block">
+      <span class="label l-aut">Auteurs</span>
+      <div class="auteur"><b>Descartes</b> — par le <i>doute méthodique</i>, il cherche une vérité indubitable et la trouve dans le cogito : « je pense donc je suis ». Le critère du vrai : ce qui est clair et distinct.</div>
+      <div class="auteur"><b>Platon</b> — l'allégorie de la caverne : accéder à la vérité, c'est se détourner des apparences (les ombres) pour s'élever vers les Idées.</div>
+      <div class="auteur"><b>Popper</b> — une affirmation n'est scientifique que si elle est <i>réfutable</i> : la vérité scientifique reste toujours provisoire, jamais définitivement prouvée.</div>
+    </div>
+    <div class="block">
+      <span class="label l-ex">Exemples</span>
+      <ul>
+        <li>les fake news et l'ère de la « post-vérité » : l'émotion l'emporte-t-elle sur le fait ?</li>
+        <li>la démarche scientifique : une théorie vraie est une théorie qu'on n'a pas (encore) réfutée</li>
+        <li class="key">une IA qui « hallucine » des réponses fausses mais convaincantes : vraisemblable n'est pas vrai</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    7 notions · révise-les toutes, <b>aucune impasse</b> — le texte du sujet peut porter sur n'importe laquelle.<br>
+    Bon courage pour lundi. ⚡
+  </div>
+</footer>
+
+</body>
+</html>
